@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    android:elevation="1dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:clipToPadding="false"
+    android:outlineAmbientShadowColor="@color/black_white"
+    android:outlineSpotShadowColor="@color/black_white"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:ignore="KeyboardInaccessibleWidget,UnusedAttribute">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image"
+        android:elevation="1dp"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/RecentMusicItem"
+        android:layout_width="80dp"
+        android:layout_height="100dp"
+        android:background="@color/min_player_bg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:visibility="gone"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:background="@drawable/bg_standard"
+        android:elevation="1dp"
+        android:letterSpacing="0.015"
+        android:backgroundTint="@color/white_black"
+        app:layout_constraintTop_toTopOf="@id/image"
+        android:id="@+id/count"
+        android:textColor="@color/black_white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/name"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:layout_width="0dp"
+        android:paddingStart="2dp"
+        android:outlineSpotShadowColor="#1976D2"
+        android:background="@drawable/gra_b2t_effect"
+        android:backgroundTint="#BF000000"
+        android:layout_height="wrap_content"
+        android:elevation="1dp"
+        android:letterSpacing="0.015"
+        android:text="Error"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="@+id/image"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        tools:ignore="HardcodedText,RtlSymmetry" />
+
+
+    <ImageView
+        android:id="@+id/playPause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#80FFFFFF"
+        android:background="@drawable/circular_bg"
+        android:elevation="1dp"
+        android:src="@drawable/baseline_play_arrow_24"
+        app:layout_constraintBottom_toBottomOf="@+id/image"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        app:layout_constraintTop_toTopOf="@+id/image"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/time"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:ellipsize="end"
+        android:letterSpacing="0.015"
+        android:singleLine="true"
+        android:text="Yes 12:59 am"
+        android:textSize="12.5sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/image"
+        tools:ignore="HardcodedText" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

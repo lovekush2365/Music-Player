@@ -1,0 +1,42 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MusicPlayer2" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.MusicPlayer2" parent="Base.Theme.MusicPlayer2" />
+
+    <style name="MusicItem">
+        <item name="cornerSize">24%</item>
+    </style>
+
+    <style name="MusicItemGrid">
+        <item name="cornerSize">12%</item>
+    </style>
+
+
+    <style name="MusicImage">
+        <item name="cornerSize">12%</item>+
+    </style>
+
+
+    <style name="RecentMusicItem">
+        <item name="cornerSize">12%</item>
+    </style>
+
+    <style name="CustomMainTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#FDFDFD</item>
+    </style>
+
+
+    <style name="CustomTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="background">@drawable/gradient_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:statusBarColor">#00000000</item>
+    </style>
+
+
+</resources>

@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/main_color"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/log_icon_bg"
+            android:backgroundTint="#1976D2"
+            android:elevation="1dp"
+            android:padding="4dp"
+            android:src="@drawable/baseline_music_note_24"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#FFFFFF"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.015"
+            android:text="Musica Player"
+            android:textColor="@color/black_white"
+            android:textSize="22sp"
+            app:layout_constraintBottom_toBottomOf="@id/logo"
+            app:layout_constraintStart_toEndOf="@+id/logo"
+            app:layout_constraintTop_toTopOf="@id/logo"
+            tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
+
+
+        <TextView
+            android:padding="8dp"
+            android:id="@+id/autoToggler"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Off"
+            app:layout_constraintBottom_toBottomOf="@+id/sett"
+            app:layout_constraintEnd_toStartOf="@+id/sett"
+            app:layout_constraintTop_toTopOf="@+id/sett" />
+
+
+        <ImageView
+            android:id="@+id/sett"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginEnd="15dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:onClick="mainMenu"
+            android:padding="5dp"
+            android:src="@drawable/round_menu_24"
+            app:layout_constraintBottom_toBottomOf="@+id/logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/logo"
+            tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+        <TextView
+            android:id="@+id/bluetooth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/baseline_headphones_24"
+            android:drawablePadding="5dp"
+            android:drawableTint="#15DF1E"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.015"
+            android:singleLine="true"
+            android:text="Samsung evel U"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@+id/logo"
+            app:layout_constraintTop_toBottomOf="@+id/logo"
+            tools:ignore="HardcodedText,KeyboardInaccessibleWidget,TouchTargetSizeCheck,UseCompatTextViewDrawableXml" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/bluetooth">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/recentLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/recHead"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/baseline_access_time_24"
+                        android:drawablePadding="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:letterSpacing="0.015"
+                        android:text="Recently played"
+                        android:textColor="@color/black_white"
+                        android:textSize="16sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="HardcodedText,KeyboardInaccessibleWidget,UseCompatTextViewDrawableXml,TouchTargetSizeCheck" />
+
+                    <TextView
+                        android:id="@+id/hide"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="10dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:letterSpacing="0.025"
+                        android:text="• Hide all"
+                        app:layout_constraintBottom_toBottomOf="@+id/recHead"
+                        app:layout_constraintStart_toEndOf="@+id/recHead"
+                        app:layout_constraintTop_toTopOf="@+id/recHead"
+                        tools:ignore="HardcodedText,KeyboardInaccessibleWidget,TouchTargetSizeCheck" />
+
+                    <ImageView
+                        android:id="@+id/sortrec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:onClick="openRecSortMenu"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:src="@drawable/baseline_more_horiz_24"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rrv"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:overScrollMode="never"
+                        android:paddingBottom="5dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/recHead"
+                        tools:itemCount="1"
+                        tools:listitem="@layout/recetn_played_item" />
+
+                    <TextView
+                        android:id="@+id/totalTrack"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/min_player_img_bg"
+                        android:backgroundTint="@color/min_player_bg"
+                        android:elevation="1dp"
+                        android:gravity="center"
+                        android:letterSpacing="0.015"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="7 Tracks Played"
+                        android:textColor="@color/black_white"
+                        app:layout_constraintEnd_toStartOf="@id/trackCount"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/rrv"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/trackCount"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/min_player_img_bg"
+                        android:backgroundTint="@color/min_player_bg"
+                        android:elevation="1dp"
+                        android:gravity="center"
+                        android:letterSpacing="0.015"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="48 min"
+                        android:textColor="@color/black_white"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/totalTrack"
+                        app:layout_constraintTop_toTopOf="@id/totalTrack"
+                        tools:ignore="HardcodedText" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/div"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/min_player_bg"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recentLayout" />
+
+
+                <HorizontalScrollView
+                    android:id="@+id/radioGroupScroll"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:paddingTop="1dp"
+                    android:paddingBottom="1dp"
+                    android:scrollbars="none"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/div">
+
+                    <RadioGroup
+                        android:id="@+id/radioGroup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginEnd="15dp"
+                        android:clipToPadding="false"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/s1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:checked="true"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="All"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute,TextContrastCheck" />
+
+                        <RadioButton
+                            android:id="@+id/s2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Downloads"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute" />
+
+                        <RadioButton
+                            android:id="@+id/s0"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="A-Z"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute,TextContrastCheck" />
+
+
+                        <RadioButton
+                            android:id="@+id/s3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Mp3"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute" />
+
+
+                        <RadioButton
+                            android:id="@+id/s4"
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Wav"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute" />
+
+                        <RadioButton
+                            android:id="@+id/s5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Ogg"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute" />
+
+                        <RadioButton
+                            android:id="@+id/s6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Flac"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,TouchTargetSizeCheck,UnusedAttribute,TextContrastCheck" />
+
+                        <RadioButton
+                            android:id="@+id/s7"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/radio_selector"
+                            android:button="@null"
+                            android:elevation="1dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:outlineAmbientShadowColor="@color/black_white"
+                            android:outlineSpotShadowColor="@color/black_white"
+                            android:paddingStart="12dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="5dp"
+                            android:text="Aac"
+                            android:textColor="@color/black_white"
+                            tools:ignore="HardcodedText,UnusedAttribute" />
+
+                    </RadioGroup>
+
+                </HorizontalScrollView>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/mrv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:overScrollMode="never"
+                    android:scrollbars="vertical"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/radioGroupScroll"
+                    app:spanCount="3"
+                    tools:itemCount="5"
+                    tools:listitem="@layout/music_item_grid" />
+
+                <include
+                    android:id="@+id/noPer"
+                    layout="@layout/no_music_per"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/radioGroupScroll" />
+
+                <include
+                    android:id="@+id/empty"
+                    layout="@layout/empty_list_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/radioGroupScroll" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.core.widget.NestedScrollView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <include
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/mini_player"
+            layout="@layout/minimized_player"/>
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/full_player"
+            layout="@layout/activity_music_player"/>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:paddingTop="10dp"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:background="@color/main_color"
+    android:layout_height="match_parent"
+    android:focusable="true">
+
+    <ImageView
+        android:layout_marginStart="5dp"
+        android:id="@+id/back"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:padding="6dp"
+        android:src="@drawable/baseline_keyboard_arrow_down_24"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/black_white"
+        tools:ignore="ContentDescription,KeyboardInaccessibleWidget,TouchTargetSizeCheck,SpeakableTextPresentCheck" />
+
+    <TextView
+        android:id="@+id/serial"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:drawableTint="@color/black_white"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="0"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/back"
+        app:layout_constraintStart_toEndOf="@+id/back"
+        app:layout_constraintTop_toTopOf="@+id/back"
+        tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
+
+    <TextView
+        android:id="@+id/size"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableTint="@color/black_white"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="/28"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/back"
+        app:layout_constraintStart_toEndOf="@+id/serial"
+        app:layout_constraintTop_toTopOf="@+id/back"
+        tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:letterSpacing="0.015"
+        android:text="Now playing"
+        android:textColor="@color/black_white"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="@+id/back"
+        app:layout_constraintEnd_toStartOf="@+id/boost"
+        app:layout_constraintStart_toEndOf="@+id/size"
+        app:layout_constraintTop_toTopOf="@+id/back"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/boost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:drawablePadding="5dp"
+        android:drawableTint="@color/black_white"
+        android:gravity="center"
+        android:letterSpacing="0.015"
+        android:text="Off"
+        app:drawableEndCompat="@drawable/baseline_surround_sound_24"
+        app:layout_constraintBottom_toBottomOf="@+id/sett"
+        app:layout_constraintEnd_toStartOf="@id/sett"
+        app:layout_constraintTop_toTopOf="@+id/sett"
+        tools:ignore="HardcodedText,KeyboardInaccessibleWidget,UseCompatTextViewDrawableXml,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:layout_marginEnd="5dp"
+        android:id="@+id/sett"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:onClick="openPlayerMenu"
+        android:padding="8dp"
+        android:src="@drawable/baseline_more_vert_24"
+        app:layout_constraintBottom_toBottomOf="@+id/back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/back"
+        tools:ignore="ContentDescription,KeyboardInaccessibleWidget,TouchTargetSizeCheck,SpeakableTextPresentCheck" />
+
+    <include
+        android:visibility="gone"
+        android:id="@+id/volumeBar"
+        layout="@layout/volume_progress_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        app:layout_constraintTop_toBottomOf="@+id/nextSong" />
+
+    <TextView
+        android:id="@+id/bluetooth"
+        android:visibility="gone"
+        android:layout_marginBottom="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:drawableTint="#15DF1E"
+        android:gravity="center"
+        android:text="Earphone"
+        android:letterSpacing="0.015"
+        android:singleLine="true"
+        app:layout_constraintBottom_toTopOf="@+id/image"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        tools:ignore="HardcodedText,KeyboardInaccessibleWidget,TouchTargetSizeCheck,UseCompatTextViewDrawableXml" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="true"
+        android:background="@color/min_player_bg"
+        android:elevation="2dp"
+        android:outlineAmbientShadowColor="#0288D1"
+        android:outlineSpotShadowColor="#0288D1"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toTopOf="@+id/like"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="300dp"
+        app:layout_constraintHeight_min="100dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/back"
+        app:layout_constraintWidth_max="300dp"
+        app:layout_constraintWidth_min="50dp"
+        app:shapeAppearanceOverlay="@style/MusicImage"
+        tools:ignore="UnusedAttribute,ImageContrastCheck" />
+
+    <ImageView
+        android:visibility="gone"
+        android:elevation="2dp"
+        android:id="@+id/equalizer"
+        android:layout_width="0dp"
+        android:padding="70dp"
+        android:layout_height="0dp"
+        android:backgroundTint="#40000000"
+        app:tint="@color/black_white"
+        android:background="@drawable/r12_bg"
+        android:src="@drawable/round_equalizer_24"
+        app:layout_constraintBottom_toBottomOf="@+id/image"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        app:layout_constraintTop_toTopOf="@+id/image"
+        tools:ignore="ContentDescription" />
+
+
+    <TextView
+        android:layout_marginTop="15dp"
+        android:id="@+id/nextSong"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:letterSpacing="0.015"
+        android:singleLine="true"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="@+id/image"
+        app:layout_constraintStart_toStartOf="@+id/image"
+        app:layout_constraintTop_toBottomOf="@+id/image" />
+
+    <TextView
+        android:visibility="gone"
+        android:letterSpacing="0.015"
+        android:lineSpacingExtra="2dp"
+        android:gravity="center"
+        android:elevation="2dp"
+        android:id="@+id/fastforwardhint"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:backgroundTint="#40000000"
+        android:background="@drawable/r12_bg"
+        android:textColor="#FFFFFF"
+        android:text="Double tap on left or right side to \n skip 10 seconds"
+        app:layout_constraintBottom_toBottomOf="@+id/image"
+        app:layout_constraintEnd_toEndOf="@id/image"
+        app:layout_constraintStart_toStartOf="@id/image"
+        app:layout_constraintTop_toTopOf="@id/image"
+        app:drawableStartCompat="@drawable/baseline_fast_rewind_24"
+        tools:ignore="HardcodedText"
+        app:drawableEndCompat="@drawable/baseline_fast_forward_24" />
+
+    <ImageView
+        android:id="@+id/like"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:padding="8dp"
+        android:src="@drawable/baseline_thumb_up_off_alt_24"
+        app:layout_constraintBottom_toTopOf="@+id/controls"
+        app:layout_constraintStart_toStartOf="@+id/controls"
+        tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck,ImageContrastCheck" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:paddingTop="5dp"
+        android:paddingBottom="25dp"
+        android:clickable="true"
+        android:background="@drawable/bg_for_player_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/controls"
+        tools:ignore="KeyboardInaccessibleWidget">
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:layout_marginStart="25dp"
+            android:focusableInTouchMode="true"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.015"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:scrollHorizontally="true"
+            android:singleLine="true"
+            android:text="Player"
+            android:textColor="@color/black_white"
+            android:textSize="19sp"
+            app:layout_constraintBottom_toBottomOf="@id/speed"
+            app:layout_constraintEnd_toStartOf="@+id/speed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/speed"
+            tools:ignore="HardcodedText" />
+
+
+        <TextView
+            android:id="@+id/artist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.015"
+            android:singleLine="true"
+            android:text="Karan "
+            app:layout_constraintStart_toStartOf="@+id/name"
+            app:layout_constraintTop_toBottomOf="@id/speed"
+            tools:ignore="HardcodedText" />
+
+
+        <TextView
+            android:id="@+id/speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:text="1.0x"
+            android:textColor="@color/black_white"
+            app:layout_constraintBottom_toBottomOf="@+id/mutee"
+            app:layout_constraintEnd_toStartOf="@id/mutee"
+            app:layout_constraintTop_toTopOf="@id/mutee"
+            tools:ignore="HardcodedText,KeyboardInaccessibleWidget,TouchTargetSizeCheck" />
+
+        <ImageView
+            android:layout_marginEnd="25dp"
+            android:id="@+id/mutee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:padding="8dp"
+            android:src="@drawable/baseline_volume_up_24"
+            app:layout_constraintBottom_toBottomOf="@id/speed"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/black_white"
+            tools:ignore="ContentDescription,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+        <SeekBar
+            android:id="@+id/seekbar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:progress="0"
+            android:progressTint="#1976D2"
+            android:thumbTint="#1976D2"
+            app:layout_constraintEnd_toEndOf="@+id/mutee"
+            app:layout_constraintStart_toStartOf="@+id/artist"
+            app:layout_constraintTop_toBottomOf="@id/artist" />
+
+        <TextView
+            android:id="@+id/currTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="0:00"
+            android:textColor="@color/black_white"
+            app:layout_constraintStart_toStartOf="@+id/seekbar"
+            app:layout_constraintTop_toBottomOf="@id/seekbar"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/totalTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="123"
+            android:textColor="@color/black_white"
+            app:layout_constraintEnd_toEndOf="@+id/seekbar"
+            app:layout_constraintTop_toBottomOf="@id/seekbar"
+            tools:ignore="HardcodedText" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:id="@+id/playControl"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/currTime"
+            app:layout_constraintBottom_toTopOf="@id/bgState"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <ImageView
+                android:id="@+id/shuff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:padding="8dp"
+                android:src="@drawable/baseline_shuffle_24"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/black_white"
+                tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+            <ImageView
+                android:id="@+id/pre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                android:src="@drawable/baseline_skip_previous_24"
+                app:layout_constraintBottom_toBottomOf="@+id/r5"
+                app:layout_constraintEnd_toStartOf="@+id/r5"
+                app:layout_constraintStart_toEndOf="@+id/shuff"
+                app:layout_constraintTop_toTopOf="@+id/r5"
+                app:tint="@color/black_white"
+                tools:ignore="KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck,ImageContrastCheck" />
+
+            <ImageView
+                app:layout_constraintStart_toEndOf="@id/pre"
+                android:id="@+id/r5"
+                android:layout_width="48dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                app:tint="@color/black_white"
+                android:src="@drawable/baseline_replay_5_24"
+                app:layout_constraintBottom_toBottomOf="@+id/playPause"
+                app:layout_constraintEnd_toStartOf="@+id/playPause"
+                app:layout_constraintTop_toTopOf="@+id/playPause"
+                tools:ignore="KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+            <ImageView
+                android:id="@+id/playPause"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circular_bg"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
+                android:src="@drawable/baseline_play_arrow_24"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/f5"
+                app:layout_constraintStart_toEndOf="@id/r5"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription,MissingConstraints,TouchTargetSizeCheck,SpeakableTextPresentCheck" />
+
+            <ImageView
+                app:layout_constraintEnd_toStartOf="@id/next"
+                android:id="@+id/f5"
+                android:layout_width="48dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:padding="8dp"
+                app:tint="@color/black_white"
+                android:src="@drawable/baseline_forward_5_24"
+                app:layout_constraintBottom_toBottomOf="@+id/playPause"
+                app:layout_constraintStart_toEndOf="@+id/playPause"
+                app:layout_constraintTop_toTopOf="@+id/playPause"
+                tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+
+            <ImageView
+                android:id="@+id/next"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:padding="8dp"
+                android:src="@drawable/baseline_skip_next_24"
+                app:layout_constraintBottom_toBottomOf="@+id/f5"
+                app:layout_constraintEnd_toStartOf="@+id/restart"
+                app:layout_constraintStart_toEndOf="@+id/f5"
+                app:layout_constraintTop_toTopOf="@+id/f5"
+                app:tint="@color/black_white"
+                tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,TouchTargetSizeCheck,ImageContrastCheck" />
+
+            <ImageView
+                android:id="@+id/restart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:padding="8dp"
+                android:src="@drawable/baseline_restart_alt_24"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/black_white"
+                tools:ignore="ContentDescription,KeyboardInaccessibleWidget,SpeakableTextPresentCheck,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:visibility="gone"
+            android:layout_marginTop="20dp"
+            app:layout_constraintTop_toBottomOf="@id/playControl"
+            android:id="@+id/bgState"
+            android:includeFontPadding="true"
+            android:letterSpacing="0.015"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Background play • Off"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/playControl"
+            app:layout_constraintStart_toStartOf="@+id/playControl"
+            tools:ignore="HardcodedText" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

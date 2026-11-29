@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="main_color">#FF000000</color>
+    <color name="black_white">#FFFFFFFF</color>
+    <color name="white_black">#FF000000</color>
+    <color name="clickedColor">#BF5D9EDE</color>
+    <color name="min_player_bg">#141218</color>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/i1"
+        android:title="Enable Bass"
+        tools:ignore="HardcodedText" />
+    <item
+        android:id="@+id/i2"
+        android:title="Background play On"
+        tools:ignore="HardcodedText" />
+
+</menu>

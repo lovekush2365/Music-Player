@@ -1,0 +1,21 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/i1"
+        android:title="Today" />
+    <item
+        android:id="@+id/i2"
+        android:title="Yesterday" />
+
+    <item
+        android:id="@+id/i3"
+        android:title="Older" />
+    <item
+        android:id="@+id/i4"
+        android:title="Frequent" />
+
+    <item
+        android:id="@+id/i5"
+        android:title="Clear All" />
+</menu>
+
